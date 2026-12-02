@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Harini Jayakumar Suba – Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6fc;--surface:#fff;--ink:#14202f;--muted:#536074;--navy:#1f3864;--a:#0b7f7a;--b:#4a6fd8;--line:#d3dbe8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1120;--surface:#121c31;--ink:#e8eef9;--muted:#9bacc4;--navy:#b4c8f2;--a:#3fe0d0;--b:#7b9bff;--line:#243352;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a1120;--surface:#121c31;--ink:#e8eef9;--muted:#9bacc4;--navy:#b4c8f2;--a:#3fe0d0;--b:#7b9bff;--line:#243352;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:var(--a)}a:focus-visible,.btn:focus-visible{outline:3px solid var(--a);outline-offset:3px;border-radius:6px}
+.wrap{max-width:900px;margin:0 auto;padding:0 22px}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--a),var(--b));z-index:20}
+
+/* hero */
+.hero{position:relative;min-height:92vh;display:flex;align-items:center;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;animation:float 14s ease-in-out infinite}
+.b1{width:380px;height:380px;background:var(--b);top:-80px;right:-60px}
+.b2{width:320px;height:320px;background:var(--a);bottom:-60px;left:-80px;animation-delay:-6s}
+@keyframes float{50%{transform:translate(40px,30px) scale(1.12)}}
+.hero .wrap{position:relative;z-index:1;padding-top:70px;padding-bottom:70px}
+h1{font-size:clamp(2.6rem,10vw,5.4rem);line-height:1;letter-spacing:-.035em;font-weight:800;margin:0 0 18px;color:var(--navy)}
+h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+h1 .w span{display:inline-block;transform:translateY(110%);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*.12s + .2s)}
+@keyframes rise{to{transform:none}}
+.role{font-size:1.2rem;font-weight:500;margin:0 0 14px;min-height:1.7em}
+.role b{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.caret{display:inline-block;width:2px;height:1.1em;background:var(--a);vertical-align:-.15em;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{max-width:58ch;color:var(--muted);margin:0 0 28px}
+.btn{display:inline-block;background:linear-gradient(90deg,var(--a),var(--b));color:#06101f;text-decoration:none;font-weight:800;padding:13px 24px;border-radius:999px;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 28px -8px var(--a)}
+.fade{opacity:0;animation:in .8s ease forwards}@keyframes in{to{opacity:1}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:-30px;position:relative;z-index:2}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.stat strong{display:block;font-size:2.1rem;line-height:1.1;color:var(--navy);font-weight:800}
+.stat span{color:var(--muted);font-size:.9rem}
+
+/* marquee */
+.marq{margin:56px 0 0;overflow:hidden;border-block:1px solid var(--line);padding:14px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.track{display:flex;gap:34px;width:max-content;animation:slide 28s linear infinite}
+.marq:hover .track{animation-play-state:paused}
+.track span{font-weight:700;font-size:1.15rem;color:var(--muted);white-space:nowrap}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* sections */
+section{margin-top:84px}
+h2{font-size:clamp(1.7rem,5vw,2.3rem);letter-spacing:-.02em;margin:0 0 26px;color:var(--navy)}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.on{opacity:1;transform:none}
+.when{color:var(--muted);font-size:.9rem}
+h3{margin:0;font-size:1.1rem}
+
+/* project cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;overflow:hidden;transition:transform .3s,border-color .3s;transform-style:preserve-3d}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--a) 22%,transparent),transparent 70%);opacity:0;transition:opacity .3s}
+.card:hover{border-color:var(--a)}.card:hover::before{opacity:1}
+.card>*{position:relative}
+.card p{margin:8px 0 0;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tag{font-size:.8rem;padding:3px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+
+/* timeline that draws on scroll */
+.tl{position:relative;padding-left:30px;margin-left:6px}
+.tl::before,.tl i{content:"";position:absolute;left:0;top:6px;width:2px;border-radius:2px}
+.tl::before{bottom:6px;background:var(--line)}
+.tl i{height:var(--p,0%);max-height:calc(100% - 12px);background:linear-gradient(var(--a),var(--b))}
+.tl .it{position:relative;margin-bottom:30px}
+.tl .it::before{content:"";position:absolute;left:-37px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--a);transition:transform .4s,background .4s}
+.tl .it.on::before{background:var(--a);transform:scale(1.25)}
+.tl p{margin:4px 0 0;color:var(--muted);max-width:62ch}
+
+ul.ach{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+ul.ach li{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--a);border-radius:12px;padding:14px 18px}
+footer{margin:90px 0 0;padding:26px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+
+@media (prefers-reduced-motion:reduce){
+ *,*::before{animation:none!important;transition:none!important}
+ h1 .w span{transform:none}.rv,.fade{opacity:1;transform:none}.track{animation:none}html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<header class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap">
+    <h1 aria-label="Harini Jayakumar Suba"><span class="w" style="--i:0"><span>Harini</span></span> <span class="w" style="--i:1"><span>Jayakumar</span></span> <span class="w" style="--i:2"><span>Suba</span></span></h1>
+    <p class="role fade" style="animation-delay:.9s">Electronics &amp; Telecom student who builds <b id="type"></b><span class="caret"></span></p>
+    <p class="lead fade" style="animation-delay:1.1s">B.Tech at SRM Institute of Science &amp; Technology, Ramapuram. I build hardware and web projects, from an Arduino smart blind stick to full-stack web apps, and I’m looking for a web development internship.</p>
+    <a class="btn fade" style="animation-delay:1.3s" href="mailto:harinijs27@gmail.com">Email me</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="stats">
+    <div class="stat rv"><strong data-n="9.43" data-d="2">0</strong><span>Current CGPA</span></div>
+    <div class="stat rv"><strong data-n="4">0</strong><span>Internships</span></div>
+    <div class="stat rv"><strong data-n="4">0</strong><span>Projects built</span></div>
+    <div class="stat rv"><strong data-n="3">0</strong><span>Languages spoken</span></div>
+  </div>
+
+  <div class="marq" aria-label="Skills"><div class="track" id="track"></div></div>
+
+  <section id="projects">
+    <h2 class="rv">Projects</h2>
+    <div class="grid">
+      <article class="card rv"><h3>Girls Safety Alert System</h3><span class="when">Oct – Nov 2025</span><p>An automatic emergency alert system designed to improve personal safety for women.</p></article>
+      <article class="card rv"><h3>Medication Reminder for Elderly</h3><span class="when">Aug – Nov 2025</span><p>A smart medication reminder application tailored to the needs of elderly users.</p></article>
+      <article class="card rv"><h3>Temperature &amp; Humidity Display</h3><span class="when">Apr 2025</span><p>A Python project that reads a temperature and humidity sensor and shows the values on an LCD.</p><div class="tags"><span class="tag">Python</span><span class="tag">Sensor</span><span class="tag">LCD</span></div></article>
+      <article class="card rv"><h3>Smart Blind Stick</h3><span class="when">Aug 2024</span><p>A walking stick that helps visually impaired people detect obstacles with ultrasonic sensors and a buzzer.</p><div class="tags"><span class="tag">Arduino</span><span class="tag">Ultrasonic</span><span class="tag">Buzzers</span></div></article>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2 class="rv">Internships</h2>
+    <div class="tl" id="tl"><i></i>
+      <div class="it rv"><h3>Eduskills Academy – Technology Intern</h3><span class="when">Jun – Jul 2026</span><p>Worked through structured modules and projects covering industry-relevant technology skills.</p></div>
+      <div class="it rv"><h3>Praya Labs, Tiruvannamalai – IoT &amp; AI Intern</h3><span class="when">Jun – Jul 2026 · 19 days, on-site</span><p>Hands-on exposure to sensor-based systems and applied AI concepts.</p></div>
+      <div class="it rv"><h3>Thiranex – Full-Stack Web Development Intern (Remote)</h3><span class="when">May – Jun 2026</span><p>Developed frontend interfaces and backend functionality with modern web technologies. Gained experience in debugging and deployment while collaborating on real-world projects.</p></div>
+      <div class="it rv"><h3>NLC India (NLCIL) – Telecommunication Intern</h3><span class="when">Dec 2025</span><p>Foundational exposure to telecommunication systems and industry operations.</p></div>
+    </div>
+  </section>
+
+  <section id="achievements">
+    <h2 class="rv">Achievements</h2>
+    <ul class="ach">
+      <li class="rv">Won multiple intercollege and international hackathons during B.Tech, including the IBM Hackathon.</li>
+      <li class="rv">Participated in the Smart India Hackathon (SIH) 2026.</li>
+      <li class="rv">Completed certifications from Kaashiv Infotech (×3), CSC, Forage, HP, and IBM.</li>
+    </ul>
+  </section>
+
+  <section id="education">
+    <h2 class="rv">Education</h2>
+    <article class="card rv"><h3>B.Tech, Electronics &amp; Telecommunication Engineering</h3><span class="when">2024 – Present</span><p>SRM Institute of Science &amp; Technology, Ramapuram Campus, Chennai. Current CGPA 9.43.</p></article>
+  </section>
+
+  <footer>English, Tamil, Telugu (spoken) · <a href="mailto:harinijs27@gmail.com">harinijs27@gmail.com</a> · Vriddhachalam, Tamil Nadu</footer>
+</main>
+
+<script>
+(function(){
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// skills marquee
+var sk=['Python','Java','C / C++','SQL','HTML','Bootstrap','Deep Learning','Arduino','Photoshop','MS Office','Access'];
+var t=document.getElementById('track');t.innerHTML=sk.concat(sk).map(function(s){return '<span>'+s+'</span>'}).join('');
+// typing
+var words=['hardware projects','web applications','IoT and AI systems'],el=document.getElementById('type'),wi=0,ci=0,del=false;
+function tick(){var w=words[wi];if(rm){el.textContent=w;return}
+ el.textContent=w.slice(0,ci);
+ if(!del&&ci===w.length){del=true;return setTimeout(tick,1400)}
+ if(del&&ci===0){del=false;wi=(wi+1)%words.length}
+ ci+=del?-1:1;setTimeout(tick,del?40:80)}
+setTimeout(tick,1500);
+// reveal + counters + timeline dots
+function count(e){var n=+e.dataset.n,d=+(e.dataset.d||0);if(rm){e.textContent=n.toFixed(d);return}
+ var s=null;(function f(ts){s=s||ts;var p=Math.min((ts-s)/1400,1);e.textContent=(n*(1-Math.pow(1-p,3))).toFixed(d);if(p<1)requestAnimationFrame(f)})(performance.now())}
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');
+ var c=x.target.querySelector('[data-n]');if(c)count(c);io.unobserve(x.target)}})},{threshold:.15});
+document.querySelectorAll('.rv').forEach(function(e,i){e.style.transitionDelay=(i%4)*70+'ms';io.observe(e)});
+// scroll progress + timeline draw
+var bar=document.getElementById('bar'),tl=document.getElementById('tl');
+function sc(){var h=document.documentElement,m=h.scrollHeight-innerHeight;bar.style.width=(m>0?h.scrollTop/m*100:0)+'%';
+ var r=tl.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.7-r.top)/r.height));tl.style.setProperty('--p',p*100+'%')}
+addEventListener('scroll',sc,{passive:true});sc();
+// card spotlight + tilt
+document.querySelectorAll('.card').forEach(function(c){
+ c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  c.style.setProperty('--mx',x+'px');c.style.setProperty('--my',y+'px');
+  if(!rm)c.style.transform='perspective(700px) rotateX('+((y/r.height-.5)*-6)+'deg) rotateY('+((x/r.width-.5)*6)+'deg) translateY(-4px)'});
+ c.addEventListener('pointerleave',function(){c.style.transform=''})});
+})();
+</script>
+</body>
+</html>
